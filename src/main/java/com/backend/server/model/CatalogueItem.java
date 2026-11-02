@@ -14,10 +14,11 @@ public class CatalogueItem {
     private Long createdAt;
 
     // ── 1. Basic Information ──────────────────────────────────────────
-    private String itemCode;           // Product Code * (unique stone code)
+    private String itemCode;           // Product Code * — auto-generated client-side, see add-catalogue.component.ts
     private String collectionName;
     private String alternateTradeName;
-    private String skuCode;
+    private String alternateTradeNameAbbreviation; // 2-char code typed alongside Trade Name, used to build itemCode
+    private String color;
     private String stoneFamily;        // *
 
     // ── 2. Origin Details ──────────────────────────────────────────────
@@ -152,8 +153,11 @@ public class CatalogueItem {
     public String getAlternateTradeName()               { return alternateTradeName; }
     public void   setAlternateTradeName(String alternateTradeName) { this.alternateTradeName = alternateTradeName; }
 
-    public String getSkuCode()                          { return skuCode; }
-    public void   setSkuCode(String skuCode)            { this.skuCode = skuCode; }
+    public String getAlternateTradeNameAbbreviation()   { return alternateTradeNameAbbreviation; }
+    public void   setAlternateTradeNameAbbreviation(String alternateTradeNameAbbreviation) { this.alternateTradeNameAbbreviation = alternateTradeNameAbbreviation; }
+
+    public String getColor()                            { return color; }
+    public void   setColor(String color)                { this.color = color; }
 
     public String getStoneFamily()                      { return stoneFamily; }
     public void   setStoneFamily(String stoneFamily)    { this.stoneFamily = stoneFamily; }

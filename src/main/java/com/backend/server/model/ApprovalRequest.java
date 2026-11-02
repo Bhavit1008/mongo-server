@@ -20,6 +20,13 @@ public class ApprovalRequest {
     private String status;           // "pending" | "approved" | "rejected"
     private Long resolvedAt;         // epoch ms — null until resolved
 
+    /**
+     * Only set for "sell" requests: the product's status before it was staged
+     * (e.g. "Available"). Used to restore it if the admin rejects the request
+     * — see Sold Staging's reject handling.
+     */
+    private String previousStatus;
+
     public ApprovalRequest() {}
 
     public String getId() { return id; }
@@ -51,4 +58,7 @@ public class ApprovalRequest {
 
     public Long getResolvedAt() { return resolvedAt; }
     public void setResolvedAt(Long resolvedAt) { this.resolvedAt = resolvedAt; }
+
+    public String getPreviousStatus() { return previousStatus; }
+    public void setPreviousStatus(String previousStatus) { this.previousStatus = previousStatus; }
 }
