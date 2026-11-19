@@ -12,4 +12,5 @@ public interface CatalogueRepository extends MongoRepository<CatalogueItem, Stri
     List<CatalogueItem> findByStoneFamily(String stoneFamily);
     List<CatalogueItem> findByCountry(String country);
     Optional<CatalogueItem> findByItemCode(String itemCode);
+    List<CatalogueItem> findByAlternateTradeNameAbbreviationIgnoreCase(String alternateTradeNameAbbreviation);
 }

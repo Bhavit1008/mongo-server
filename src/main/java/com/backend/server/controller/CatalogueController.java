@@ -23,6 +23,11 @@ public class CatalogueController {
         if (error != null) {
             return ResponseEntity.badRequest().body(error);
         }
+        try {
+            validateUniqueAbbreviation(item);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        }
         item.setCreatedAt(System.currentTimeMillis());
         return new ResponseEntity<>(catalogueRepo.save(item), HttpStatus.CREATED);
     }
@@ -40,6 +45,27 @@ public class CatalogueController {
 
     private boolean isBlank(String value) {
         return value == null || value.isBlank();
+    }
+
+    /**
+     * Trade Name Abbreviation feeds directly into every marble's (and its
+     * slabs') generated code, so two marbles sharing one would produce
+     * colliding codes — it must be unique across the whole catalogue. Blank
+     * is exempt (the field is optional) and a marble is always allowed to
+     * keep its own existing abbreviation when just being updated.
+     */
+    private void validateUniqueAbbreviation(CatalogueItem item) {
+        String abbreviation = item.getAlternateTradeNameAbbreviation();
+        if (isBlank(abbreviation)) return;
+
+        boolean inUse = catalogueRepo.findByAlternateTradeNameAbbreviationIgnoreCase(abbreviation.trim())
+                .stream()
+                .anyMatch(existing -> !existing.getId().equals(item.getId()));
+        if (inUse) {
+            throw new IllegalArgumentException(
+                "Trade Name Abbreviation \"" + abbreviation.trim().toUpperCase() + "\" is already used by another marble."
+            );
+        }
     }
 
     @GetMapping("/all")
@@ -62,6 +88,11 @@ public class CatalogueController {
             return ResponseEntity.badRequest().body(error);
         }
         item.setId(id);
+        try {
+            validateUniqueAbbreviation(item);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        }
         return ResponseEntity.ok(catalogueRepo.save(item));
     }
 

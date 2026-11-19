@@ -20,6 +20,7 @@ F:\server\src\main\java\com\backend\server\controller\AuditLogController.java
 F:\server\src\main\java\com\backend\server\repository\AuditLogRepository.java
 F:\server\src\main\java\com\backend\server\model\BusinessRecord.java
 F:\server\src\main\java\com\backend\server\repository\ArchitectNoteRepository.java
+F:\server\src\main\java\com\backend\server\controller\SavedCatalogueController.java
 F:\server\src\main\java\com\backend\server\model\AuditChange.java
 F:\server\src\main\java\com\backend\server\model\PushSubscription.java
 F:\server\src\main\java\com\backend\server\service\ProductService.java
@@ -54,7 +55,9 @@ F:\server\src\main\java\com\backend\server\config\SecurityBeansConfig.java
 F:\server\src\main\java\com\backend\server\repository\PushSubscriptionRepository.java
 F:\server\src\main\java\com\backend\server\controller\InteractionController.java
 F:\server\src\main\java\com\backend\server\model\Order.java
+F:\server\src\main\java\com\backend\server\repository\SavedCatalogueRepository.java
 F:\server\src\main\java\com\backend\server\controller\FollowUpTaskController.java
+F:\server\src\main\java\com\backend\server\model\SavedCatalogue.java
 F:\server\src\main\java\com\backend\server\model\ArchitectNote.java
 F:\server\src\main\java\com\backend\server\controller\EmployeeController.java
 F:\server\src\main\java\com\backend\server\repository\EmployeeRepository.java
