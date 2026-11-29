@@ -37,7 +37,6 @@ public class SavedCatalogue {
     // ── Selection + pricing ─────────────────────────────────────────────────
     private List<String> selectedSlabIds;
     private Map<String, Double> customRates;   // slabId -> "Your Rate"
-    private Map<String, String> customImages;  // slabId -> chosen photo URL
 
     // ── Presentation settings ───────────────────────────────────────────────
     private String layoutFormat;     // "premium" | "standard" | "quick" | "pricelist"
@@ -95,9 +94,6 @@ public class SavedCatalogue {
 
     public Map<String, Double> getCustomRates() { return customRates; }
     public void setCustomRates(Map<String, Double> customRates) { this.customRates = customRates; }
-
-    public Map<String, String> getCustomImages() { return customImages; }
-    public void setCustomImages(Map<String, String> customImages) { this.customImages = customImages; }
 
     public String getLayoutFormat() { return layoutFormat; }
     public void setLayoutFormat(String layoutFormat) { this.layoutFormat = layoutFormat; }

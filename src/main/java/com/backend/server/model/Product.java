@@ -43,6 +43,8 @@ public class Product {
 
     private String imageUrl;
     private List<String> imageUrls;
+    /** Which of imageUrls (Slabs only, for now) is the chosen thumbnail — used in preference to the piece/gallery fallback everywhere a product's photo is shown. */
+    private String favoriteImageUrl;
 
     /** Captured when a product is marked Sold — who it was sold to. */
     private String partyName;
@@ -325,6 +327,14 @@ public class Product {
 
 	public void setImageUrls(List<String> imageUrls) {
 		this.imageUrls = imageUrls;
+	}
+
+	public String getFavoriteImageUrl() {
+		return favoriteImageUrl;
+	}
+
+	public void setFavoriteImageUrl(String favoriteImageUrl) {
+		this.favoriteImageUrl = favoriteImageUrl;
 	}
 
 	public double getTotalArea() {
