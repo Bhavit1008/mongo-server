@@ -138,8 +138,21 @@ public class ProductController {
 
     @PostMapping("/upload-image")
     public ResponseEntity<String> uploadImage(@RequestParam("image") MultipartFile file) {
-        String imageUrl = cloudinaryService.uploadImage(file);
-        return ResponseEntity.ok(imageUrl);
+        try {
+            return ResponseEntity.ok(cloudinaryService.uploadImage(file));
+        } catch (RuntimeException e) {
+            // Cloudinary reports rejections (file too large, unreadable
+            // image, ...) as a RuntimeException. Pass its reason back instead
+            // of a bare 500, so the app can tell the user what went wrong.
+            Throwable cause = e.getCause() != null ? e.getCause() : e;
+            String reason = cause.getMessage() != null ? cause.getMessage() : "unknown error";
+            System.err.println("[upload-image] " + file.getSize() + " bytes rejected: " + reason);
+            String lower = reason.toLowerCase();
+            boolean badFile = lower.contains("too large") || lower.contains("invalid") || lower.contains("unsupported");
+            return ResponseEntity
+                    .status(badFile ? HttpStatus.BAD_REQUEST : HttpStatus.BAD_GATEWAY)
+                    .body(badFile ? "the photo was rejected: " + reason : "the image service is unavailable. Please try again.");
+        }
     }
 
     // ── Internal use only ────────────────────────────────────────────────────

@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -38,6 +39,18 @@ public class ApprovalController {
         pushService.notifyAdmins("New Approval Request", body, "/approvals");
 
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
+    }
+
+    // ── Notify-only (no approval record) — e.g. a store manager marking a
+    // slab/block Sold directly: the admin just needs to know, not approve. ──
+
+    @PostMapping("/notify-admins")
+    public ResponseEntity<?> notifyAdmins(@RequestBody Map<String, String> body) {
+        String title = body.getOrDefault("title", "Notification");
+        String message = body.getOrDefault("body", "");
+        String url = body.getOrDefault("url", "/sold-inventory");
+        pushService.notifyAdmins(title, message, url);
+        return ResponseEntity.ok().build();
     }
 
     private String extractLocation(ApprovalRequest req) {
