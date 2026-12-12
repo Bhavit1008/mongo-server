@@ -73,10 +73,12 @@ com\backend\server\model\StockRequestBody.class
 com\backend\server\model\ArchitectNote.class
 com\backend\server\repository\CatalogueRepository.class
 com\backend\server\model\CompanyDetails.class
+com\backend\server\controller\SubGodownController.class
 com\backend\server\model\CatalogueItem.class
 com\backend\server\controller\ArchitectController.class
 com\backend\server\config\SecurityBeansConfig.class
 com\backend\server\controller\UploadLimitHandler.class
+com\backend\server\controller\SubGodownController$MoveRequest.class
 com\backend\server\model\Stock.class
 com\backend\server\repository\MongoRepository.class
 com\backend\server\service\CloudinaryService.class

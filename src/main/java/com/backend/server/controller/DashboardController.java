@@ -29,7 +29,7 @@ public class DashboardController {
 
     /** Plain fields copied through as-is (skipped when null / empty). */
     private static final String[] FIELDS = {
-        "category", "productCode", "godownLocation", "productQuality", "status",
+        "category", "productCode", "godownLocation", "subGodown", "productQuality", "status",
         "quantity", "gridQuantity", "size", "soldDate", "partyName", "sellingCost",
         "catalogueItemId", "createdAt",
     };

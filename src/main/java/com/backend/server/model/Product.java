@@ -14,6 +14,8 @@ public class Product {
     private String productCode;
     private String slabNumber;
     private String godownLocation;
+    /** Sub-godown within godownLocation, for godowns that are split (e.g. Kishangarh: Showroom / Main Godown / Small Godown). Empty otherwise. */
+    private String subGodown;
     private String productQuality;
     private String productFinished;
     private float productLength;
@@ -190,6 +192,14 @@ public class Product {
 	public void setSlabNumber(String slabNumber) {
 		this.slabNumber = slabNumber;
 	}
+	public String getSubGodown() {
+		return subGodown;
+	}
+
+	public void setSubGodown(String subGodown) {
+		this.subGodown = subGodown;
+	}
+
 	public String getGodownLocation() {
 		return godownLocation;
 	}
